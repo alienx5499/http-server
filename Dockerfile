@@ -2,7 +2,7 @@ FROM node:24-alpine
 VOLUME /public
 WORKDIR /srv/http-server
 COPY package.json package-lock.json ./
-RUN npm install --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 COPY . .
 USER node
 EXPOSE 8080
